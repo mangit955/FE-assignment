@@ -29,7 +29,10 @@ export const InputNode = ({ id, data }) => {
 
       <label>
         Type:
-        <select value={inputType} onChange={(e) => setCurrName(e.target.value)}>
+        <select
+          value={inputType}
+          onChange={(e) => setInputType(e.target.value)}
+        >
           <option>Text</option>
           <option>File</option>
         </select>

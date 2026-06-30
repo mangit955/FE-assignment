@@ -3,6 +3,7 @@ import { Handle } from "reactflow";
 export const BaseNode = ({
   id,
   title,
+  subtitle,
   handles = [],
   children,
   width = 220,
@@ -41,6 +42,12 @@ export const BaseNode = ({
       >
         {title}
       </div>
+
+      {subtitle && (
+        <div style={{ fontSize: 12, color: "#666", marginBottom: 10 }}>
+          {subtitle}
+        </div>
+      )}
 
       <div>{children}</div>
     </div>
