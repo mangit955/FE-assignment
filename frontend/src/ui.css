@@ -1,0 +1,62 @@
+.pipeline-canvas {
+  width: 100%;
+  height: 100vh;
+  min-width: 0;
+  background-color: var(--canvas);
+  background-image: radial-gradient(circle, #1f2025 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.pipeline-canvas .react-flow {
+  background: transparent;
+}
+
+.pipeline-canvas .react-flow__edge-path {
+  stroke: #50545f;
+  stroke-width: 1.7;
+}
+
+.pipeline-canvas .react-flow__edge.animated path {
+  stroke-dasharray: 5;
+  animation-duration: 0.9s;
+}
+
+.pipeline-canvas .react-flow__connection-path {
+  stroke: var(--purple);
+  stroke-width: 1.8;
+}
+
+.pipeline-canvas .react-flow__controls {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+}
+
+.pipeline-canvas .react-flow__controls-button {
+  width: 32px;
+  height: 32px;
+  border-bottom: 1px solid var(--border);
+  background: var(--toolbar);
+  color: var(--text-secondary);
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.pipeline-canvas .react-flow__controls-button:hover {
+  background: var(--node);
+  color: var(--text);
+}
+
+.pipeline-canvas .react-flow__controls-button svg {
+  fill: currentColor;
+}
+
+.pipeline-canvas .react-flow__minimap {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--toolbar);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+}

@@ -17,6 +17,7 @@ import { KnowledgeBaseNode } from "./nodes/KnowledgeBaseNode";
 import { PythonToolNode } from "./nodes/PythonToolNode";
 import { RouterNode } from "./nodes/RouterNode";
 import { StickyNoteNode } from "./nodes/StickyNoteNode";
+import "./ui.css";
 
 const gridSize = 20;
 const proOptions = { hideAttribution: true };
@@ -101,8 +102,7 @@ export const PipelineUI = () => {
   }, []);
 
   return (
-    <>
-      <div ref={reactFlowWrapper} style={{ width: "100vw", height: "70vh" }}>
+      <div ref={reactFlowWrapper} className="pipeline-canvas">
         <ReactFlow
           nodes={nodes}
           edges={edges}
@@ -116,12 +116,17 @@ export const PipelineUI = () => {
           proOptions={proOptions}
           snapGrid={[gridSize, gridSize]}
           connectionLineType="smoothstep"
+          fitView
         >
-          <Background color="#aaa" gap={gridSize} />
+          <Background color="transparent" gap={gridSize} />
           <Controls />
-          <MiniMap />
+          <MiniMap
+            nodeColor="#27272a"
+            maskColor="rgba(9, 9, 11, 0.72)"
+            pannable
+            zoomable
+          />
         </ReactFlow>
       </div>
-    </>
   );
 };
