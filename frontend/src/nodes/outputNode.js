@@ -1,7 +1,7 @@
 // outputNode.js
 
 import { useState } from "react";
-import { Handle, Position } from "reactflow";
+import { Position } from "reactflow";
 import { BaseNode } from "../components/baseNode/baseNode";
 
 export const OutputNode = ({ id, data }) => {

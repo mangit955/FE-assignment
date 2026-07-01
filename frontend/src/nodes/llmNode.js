@@ -22,7 +22,7 @@ export const LLMNode = ({ id }) => {
           style: { top: "66%" },
         },
         {
-          type: "target",
+          type: "source",
           position: Position.Right,
           id: "response",
         },
