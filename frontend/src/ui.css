@@ -12,7 +12,7 @@
 }
 
 .pipeline-canvas .react-flow__edge-path {
-  stroke: #50545f;
+  stroke: var(--edge);
   stroke-width: 1.7;
 }
 
@@ -22,7 +22,7 @@
 }
 
 .pipeline-canvas .react-flow__connection-path {
-  stroke: var(--purple);
+  stroke: var(--edge);
   stroke-width: 1.8;
 }
 

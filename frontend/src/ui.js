@@ -21,6 +21,7 @@ import "./ui.css";
 
 const gridSize = 20;
 const proOptions = { hideAttribution: true };
+const defaultViewport = { x: 0, y: 0, zoom: 1 };
 const nodeTypes = {
   customInput: InputNode,
   llm: LLMNode,
@@ -46,6 +47,7 @@ const selector = (state) => ({
 export const PipelineUI = () => {
   const reactFlowWrapper = useRef(null);
   const [reactFlowInstance, setReactFlowInstance] = useState(null);
+  const [isConnecting, setIsConnecting] = useState(false);
   const {
     nodes,
     edges,
@@ -102,7 +104,13 @@ export const PipelineUI = () => {
   }, []);
 
   return (
-      <div ref={reactFlowWrapper} className="pipeline-canvas">
+      <div
+        ref={reactFlowWrapper}
+        className={[
+          "pipeline-canvas",
+          isConnecting ? "pipeline-canvas--connecting" : "",
+        ].join(" ")}
+      >
         <ReactFlow
           nodes={nodes}
           edges={edges}
@@ -111,12 +119,14 @@ export const PipelineUI = () => {
           onConnect={onConnect}
           onDrop={onDrop}
           onDragOver={onDragOver}
+          onConnectStart={() => setIsConnecting(true)}
+          onConnectEnd={() => setIsConnecting(false)}
           onInit={setReactFlowInstance}
           nodeTypes={nodeTypes}
           proOptions={proOptions}
+          defaultViewport={defaultViewport}
           snapGrid={[gridSize, gridSize]}
           connectionLineType="smoothstep"
-          fitView
         >
           <Background color="transparent" gap={gridSize} />
           <Controls />

@@ -1,6 +1,6 @@
 // textNode.js
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Position, useUpdateNodeInternals } from "reactflow";
 import { BaseNode } from "../components/baseNode/baseNode";
 
@@ -37,6 +37,8 @@ const getNodeSize = (text) => {
 
 export const TextNode = ({ id, data }) => {
   const [currText, setCurrText] = useState(data?.text || "{{input}}");
+  const previousVariables = useRef([]);
+  const [recentVariable, setRecentVariable] = useState(null);
   const updateNodeInternals = useUpdateNodeInternals();
 
   const variables = useMemo(() => getVariables(currText), [currText]);
@@ -51,11 +53,26 @@ export const TextNode = ({ id, data }) => {
       type: "target",
       position: Position.Left,
       id: variable,
+      className:
+        variable === recentVariable ? "pipeline-handle--pulse" : undefined,
       style: { top: `${top}%` },
     };
   });
 
   useEffect(() => {
+    const previous = previousVariables.current;
+    const newestVariable = variables.find((variable) => !previous.includes(variable));
+
+    if (newestVariable) {
+      setRecentVariable(newestVariable);
+      window.setTimeout(() => {
+        setRecentVariable((current) =>
+          current === newestVariable ? null : current,
+        );
+      }, 900);
+    }
+
+    previousVariables.current = variables;
     updateNodeInternals(id);
   }, [id, updateNodeInternals, variables]);
 

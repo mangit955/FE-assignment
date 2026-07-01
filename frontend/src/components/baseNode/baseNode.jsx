@@ -1,14 +1,19 @@
-import { Handle } from "reactflow";
+import { useState } from "react";
+import * as Tooltip from "@radix-ui/react-tooltip";
+import { Handle, useReactFlow } from "reactflow";
 import {
   ArrowLeftCircle,
   ArrowRightCircle,
   Bot,
+  ChevronDown,
   Code2,
+  Copy,
   Database,
   FileText,
   GitBranch,
   ScrollText,
   StickyNote,
+  Trash2,
 } from "lucide-react";
 import "./baseNode.css";
 
@@ -59,6 +64,27 @@ const NODE_META = {
   },
 };
 
+const NodeAction = ({ label, children, ...buttonProps }) => (
+  <Tooltip.Root delayDuration={180}>
+    <Tooltip.Trigger asChild>
+      <button type="button" {...buttonProps}>
+        {children}
+      </button>
+    </Tooltip.Trigger>
+    <Tooltip.Portal>
+      <Tooltip.Content
+        className="pipeline-tooltip"
+        side="top"
+        align="center"
+        sideOffset={8}
+      >
+        {label}
+        <Tooltip.Arrow className="pipeline-tooltip__arrow" />
+      </Tooltip.Content>
+    </Tooltip.Portal>
+  </Tooltip.Root>
+);
+
 export const BaseNode = ({
   id,
   title,
@@ -68,17 +94,52 @@ export const BaseNode = ({
   width = 220,
   minHeight = 100,
 }) => {
+  const [isCollapsed, setIsCollapsed] = useState(false);
+  const { getNode, setNodes, setEdges } = useReactFlow();
   const meta = NODE_META[title] || {};
   const Icon = meta.icon || FileText;
   const displayTitle = meta.label || title;
   const displaySubtitle = subtitle || meta.subtitle;
 
+  const duplicateNode = () => {
+    const node = getNode(id);
+    if (!node) {
+      return;
+    }
+
+    const nextId = `${id}-copy-${Date.now()}`;
+    setNodes((nodes) => [
+      ...nodes,
+      {
+        ...node,
+        id: nextId,
+        selected: false,
+        dragging: false,
+        position: {
+          x: node.position.x + 32,
+          y: node.position.y + 32,
+        },
+        data: {
+          ...node.data,
+          id: nextId,
+        },
+      },
+    ]);
+  };
+
+  const deleteNode = () => {
+    setNodes((nodes) => nodes.filter((node) => node.id !== id));
+    setEdges((edges) => {
+      return edges.filter((edge) => edge.source !== id && edge.target !== id);
+    });
+  };
+
   return (
     <div
-      className="pipeline-node"
+      className={`pipeline-node ${isCollapsed ? "pipeline-node--collapsed" : ""}`}
       style={{
         width,
-        minHeight,
+        minHeight: isCollapsed ? undefined : minHeight,
       }}
     >
       {handles.map((handle) => (
@@ -87,7 +148,11 @@ export const BaseNode = ({
           type={handle.type}
           position={handle.position}
           id={`${id}-${handle.id}`}
-          className={`pipeline-handle pipeline-handle--${handle.type}`}
+          className={[
+            "pipeline-handle",
+            `pipeline-handle--${handle.type}`,
+            handle.className || "",
+          ].join(" ")}
           style={handle.style}
         />
       ))}
@@ -99,13 +164,41 @@ export const BaseNode = ({
           </span>
           <span className="pipeline-node__title">{displayTitle}</span>
         </div>
+        <Tooltip.Provider>
+          <div className="pipeline-node__actions nodrag nopan">
+            <NodeAction
+              label={isCollapsed ? "Expand" : "Collapse"}
+              className="pipeline-node__action pipeline-node__action--collapse"
+              aria-label={isCollapsed ? "Expand node" : "Collapse node"}
+              onClick={() => setIsCollapsed((value) => !value)}
+            >
+              <ChevronDown size={14} />
+            </NodeAction>
+            <NodeAction
+              label="Duplicate"
+              className="pipeline-node__action"
+              aria-label="Duplicate node"
+              onClick={duplicateNode}
+            >
+              <Copy size={14} />
+            </NodeAction>
+            <NodeAction
+              label="Delete"
+              className="pipeline-node__action"
+              aria-label="Delete node"
+              onClick={deleteNode}
+            >
+              <Trash2 size={14} />
+            </NodeAction>
+          </div>
+        </Tooltip.Provider>
       </div>
 
-      {displaySubtitle && (
+      {!isCollapsed && displaySubtitle && (
         <div className="pipeline-node__subtitle">{displaySubtitle}</div>
       )}
 
-      <div className="pipeline-node__body">{children}</div>
+      {!isCollapsed && <div className="pipeline-node__body">{children}</div>}
 
       <div className="pipeline-node__footer">
         <span>{meta.footer || "Node"}</span>
