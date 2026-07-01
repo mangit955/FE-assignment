@@ -66,13 +66,6 @@
   white-space: nowrap;
 }
 
-.pipeline-node__time {
-  flex: 0 0 auto;
-  color: var(--green);
-  font-size: 12px;
-  font-weight: 600;
-}
-
 .pipeline-node__subtitle {
   margin-top: 10px;
   color: var(--text-secondary);

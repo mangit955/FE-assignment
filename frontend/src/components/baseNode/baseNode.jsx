@@ -59,14 +59,6 @@ const NODE_META = {
   },
 };
 
-const getExecutionTime = (id = "", title = "") => {
-  const seed = `${id}${title}`.split("").reduce((sum, char) => {
-    return sum + char.charCodeAt(0);
-  }, 0);
-
-  return `${8 + (seed % 48)}ms`;
-};
-
 export const BaseNode = ({
   id,
   title,
@@ -107,7 +99,6 @@ export const BaseNode = ({
           </span>
           <span className="pipeline-node__title">{displayTitle}</span>
         </div>
-        <span className="pipeline-node__time">{getExecutionTime(id, title)}</span>
       </div>
 
       {displaySubtitle && (
